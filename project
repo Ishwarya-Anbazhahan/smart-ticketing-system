@@ -1,0 +1,741 @@
+package HelpdeskSystem;
+
+import java.util.Scanner;
+
+// Abstraction
+abstract class User{
+    abstract void role();
+}
+
+// Inheritance
+class Employee extends User{
+    void role(){
+        System.out.println("Employee Login Successful");
+    }
+}
+
+class Admin extends User{
+    void role(){
+        System.out.println("Admin Login Successful");
+    }
+}
+
+// Encapsulation
+class Ticket{
+
+    private int id;
+    private String empName;
+    private String issue;
+    private String status;
+    private String time;
+
+    Ticket(int id,String empName,String issue,String time){
+        this.id=id;
+        this.empName=empName;
+        this.issue=issue;
+        this.time=time;
+        status="OPEN";
+    }
+
+    int getId(){
+        return id;
+    }
+
+    String getStatus(){
+        return status;
+    }
+
+    String getEmp(){
+        return empName;
+    }
+
+    void setStatus(String s){
+        status=s;
+    }
+
+    void display(){
+
+        System.out.println("Ticket ID : "+id);
+        System.out.println("Employee  : "+empName);
+        System.out.println("Issue     : "+issue);
+        System.out.println("Status    : "+status);
+        System.out.println("Solve Time: "+time);
+        System.out.println("--------------------------");
+    }
+}
+
+// Polymorphism
+class Work{
+
+    void startWork(Ticket t){
+        t.setStatus("IN PROGRESS");
+        System.out.println("Work started for ticket "+t.getId());
+    }
+
+    void shiftNextDay(Ticket t){
+        t.setStatus("SHIFTED");
+        System.out.println("Ticket "+t.getId()+" shifted to next day");
+    }
+
+    void resolveTicket(Ticket t){
+        t.setStatus("RESOLVED");
+        System.out.println("Ticket "+t.getId()+" resolved successfully");
+    }
+}
+
+public class ticketing{
+
+    public static void main(String args[]){
+
+        Scanner sc=new Scanner(System.in);
+
+        Ticket tickets[]=new Ticket[100];
+        int count=0;
+        int ticketId=1;
+
+        while(true){
+
+            System.out.println("\n===== SMART OFFICE TICKETING SYSTEM =====");
+            System.out.println("1 Admin Login");
+            System.out.println("2 Employee Login");
+            System.out.println("3 Exit");
+
+            System.out.print("Enter Choice: ");
+            int mainChoice=sc.nextInt();
+            sc.nextLine();
+
+            switch(mainChoice){
+
+                // ADMIN LOGIN
+                case 1:
+
+                    System.out.print("Enter Admin Username: ");
+                    String user=sc.nextLine();
+
+                    System.out.print("Enter Password: ");
+                    String pass=sc.nextLine();
+
+                    if(user.equals("admin") && pass.equals("1234")){
+
+                        Admin a=new Admin();
+                        a.role();
+
+                        int ch;
+
+                        do{
+
+                            System.out.println("\n--- ADMIN MENU ---");
+                            System.out.println("1 View Tickets");
+                            System.out.println("2 Start Work");
+                            System.out.println("3 Shift Next Day");
+                            System.out.println("4 Resolve Ticket");
+                            System.out.println("5 View History");
+                            System.out.println("6 Logout");
+
+                            System.out.print("Enter Choice: ");
+                            ch=sc.nextInt();
+
+                            switch(ch){
+
+                                case 1:
+
+                                    if(count==0){
+                                        System.out.println("No Tickets Available");
+                                    }
+
+                                    for(int i=0;i<count;i++){
+                                        tickets[i].display();
+                                    }
+
+                                    break;
+
+                                case 2:
+
+                                    System.out.print("Enter Ticket ID: ");
+                                    int sid=sc.nextInt();
+
+                                    boolean found=false;
+
+                                    for(int i=0;i<count;i++){
+
+                                        if(tickets[i].getId()==sid){
+
+                                            Work w=new Work();
+                                            w.startWork(tickets[i]);
+                                            found=true;
+                                        }
+                                    }
+
+                                    if(!found){
+                                        System.out.println("Invalid Ticket ID");
+                                    }
+
+                                    break;
+
+                                case 3:
+
+                                    System.out.print("Enter Ticket ID: ");
+                                    int shift=sc.nextInt();
+
+                                    boolean found2=false;
+
+                                    for(int i=0;i<count;i++){
+
+                                        if(tickets[i].getId()==shift){
+
+                                            Work w=new Work();
+                                            w.shiftNextDay(tickets[i]);
+                                            found2=true;
+                                        }
+                                    }
+
+                                    if(!found2){
+                                        System.out.println("Invalid Ticket ID");
+                                    }
+
+                                    break;
+
+                                case 4:
+
+                                    System.out.print("Enter Ticket ID: ");
+                                    int rid=sc.nextInt();
+
+                                    boolean found3=false;
+
+                                    for(int i=0;i<count;i++){
+
+                                        if(tickets[i].getId()==rid){
+
+                                            Work w=new Work();
+                                            w.resolveTicket(tickets[i]);
+                                            found3=true;
+                                        }
+                                    }
+
+                                    if(!found3){
+                                        System.out.println("Invalid Ticket ID");
+                                    }
+
+                                    break;
+
+                                case 5:
+
+                                    System.out.println("\n--- Ticket History ---");
+
+                                    for(int i=0;i<count;i++){
+                                        tickets[i].display();
+                                    }
+
+                                    break;
+
+                            }
+
+                        }while(ch!=6);
+
+                    }
+                    else{
+                        System.out.println("Invalid Login");
+                    }
+
+                    break;
+
+                // EMPLOYEE LOGIN
+                case 2:
+
+                    Employee e=new Employee();
+                    e.role();
+
+                    int ch2;
+
+                    do{
+
+                        System.out.println("\n--- EMPLOYEE MENU ---");
+                        System.out.println("1 Create Ticket");
+                        System.out.println("2 Check Ticket Status");
+                        System.out.println("3 Exit");
+
+                        System.out.print("Enter Choice: ");
+                        ch2=sc.nextInt();
+                        sc.nextLine();
+
+                        switch(ch2){
+
+                            case 1:
+
+                                System.out.print("Employee Name: ");
+                                String name=sc.nextLine();
+
+                                System.out.println("\nSelect Issue Type");
+                                System.out.println("1 Network Issue (1-2 hours)");
+                                System.out.println("2 Printer Issue (1 day)");
+                                System.out.println("3 System Crash (3 days)");
+                                System.out.println("4 Software Installation (2 days)");
+                                System.out.println("5 Email Problem (4 days)");
+
+                                int issueChoice=sc.nextInt();
+
+                                String issue="";
+                                String days="";
+
+                                switch(issueChoice){
+
+                                    case 1:
+                                        issue="Network Issue";
+                                        days="1-2 hours";
+                                        break;
+
+                                    case 2:
+                                        issue="Printer Issue";
+                                        days="1 day";
+                                        break;
+
+                                    case 3:
+                                        issue="System Crash";
+                                        days="3 days";
+                                        break;
+
+                                    case 4:
+                                        issue="Software Installation";
+                                        days="2 days";
+                                        break;
+
+                                    case 5:
+                                        issue="Email Problem";
+                                        days="4 days";
+                                        break;
+                                }
+
+                                tickets[count]=new Ticket(ticketId,name,issue,days);
+
+                                System.out.println("\nTicket Created Successfully");
+                                System.out.println("Your Ticket ID is: "+ticketId);
+                                System.out.println(issue+" will be resolved in "+days);
+
+                                count++;
+                                ticketId++;
+
+                                break;
+
+                            case 2:
+
+                                System.out.print("Enter Ticket ID: ");
+                                int cid=sc.nextInt();
+
+                                boolean found=false;
+
+                                for(int i=0;i<count;i++){
+
+                                    if(tickets[i].getId()==cid){
+
+                                        String st=tickets[i].getStatus();
+
+                                        if(st.equals("OPEN")){
+                                            System.out.println("Ticket created. Waiting for admin to start work.");
+                                        }
+
+                                        else if(st.equals("IN PROGRESS")){
+                                            System.out.println("Your issue is currently being processed.");
+                                        }
+
+                                        else if(st.equals("SHIFTED")){
+                                            System.out.println("Work shifted to next day. Please wait.");
+                                        }
+
+                                        else if(st.equals("RESOLVED")){
+                                            System.out.println("Your issue has been resolved successfully.");
+                                        }
+
+                                        found=true;
+                                    }
+                                }
+
+                                if(!found){
+                                    System.out.println("Ticket Not Found");
+                                }
+
+                                break;
+
+                        }
+
+                    }while(ch2!=3);
+
+                    break;
+
+                case 3:
+
+                    System.out.println("System Closed");
+                    System.exit(0);
+            }
+        }
+    }
+}package office;
+
+import java.util.Scanner;
+
+// Abstraction
+abstract class User{
+    abstract void role();
+}
+
+// Inheritance
+class Employee extends User{
+    void role(){
+        System.out.println("Employee Login Successful");
+    }
+}
+
+class Admin extends User{
+    void role(){
+        System.out.println("Admin Login Successful");
+    }
+}
+
+// Encapsulation
+class Ticket{
+
+    private int id;
+    private String empName;
+    private String issue;
+    private String status;
+    private String time;
+
+    Ticket(int id,String empName,String issue,String time){
+        this.id=id;
+        this.empName=empName;
+        this.issue=issue;
+        this.time=time;
+        status="OPEN";
+    }
+
+    int getId(){
+        return id;
+    }
+
+    String getStatus(){
+        return status;
+    }
+
+    String getEmp(){
+        return empName;
+    }
+
+    void setStatus(String s){
+        status=s;
+    }
+
+    void display(){
+
+        System.out.println("Ticket ID : "+id);
+        System.out.println("Employee  : "+empName);
+        System.out.println("Issue     : "+issue);
+        System.out.println("Status    : "+status);
+        System.out.println("Solve Time: "+time);
+        System.out.println("--------------------------");
+    }
+}
+
+// Polymorphism
+class Work{
+
+    void startWork(Ticket t){
+        t.setStatus("IN PROGRESS");
+        System.out.println("Work started for ticket "+t.getId());
+    }
+
+    void shiftNextDay(Ticket t){
+        t.setStatus("SHIFTED");
+        System.out.println("Ticket "+t.getId()+" shifted to next day");
+    }
+
+    void resolveTicket(Ticket t){
+        t.setStatus("RESOLVED");
+        System.out.println("Ticket "+t.getId()+" resolved successfully");
+    }
+}
+
+public class OfficeSystem{
+
+    public static void main(String args[]){
+
+        Scanner sc=new Scanner(System.in);
+
+        Ticket tickets[]=new Ticket[100];
+        int count=0;
+        int ticketId=1;
+
+        while(true){
+
+            System.out.println("\n===== SMART OFFICE TICKETING SYSTEM =====");
+            System.out.println("1 Admin Login");
+            System.out.println("2 Employee Login");
+            System.out.println("3 Exit");
+
+            System.out.print("Enter Choice: ");
+            int mainChoice=sc.nextInt();
+            sc.nextLine();
+
+            switch(mainChoice){
+
+                // ADMIN LOGIN
+                case 1:
+
+                    System.out.print("Enter Admin Username: ");
+                    String user=sc.nextLine();
+
+                    System.out.print("Enter Password: ");
+                    String pass=sc.nextLine();
+
+                    if(user.equals("admin") && pass.equals("1234")){
+
+                        Admin a=new Admin();
+                        a.role();
+
+                        int ch;
+
+                        do{
+
+                            System.out.println("\n--- ADMIN MENU ---");
+                            System.out.println("1 View Tickets");
+                            System.out.println("2 Start Work");
+                            System.out.println("3 Shift Next Day");
+                            System.out.println("4 Resolve Ticket");
+                            System.out.println("5 View History");
+                            System.out.println("6 Logout");
+
+                            System.out.print("Enter Choice: ");
+                            ch=sc.nextInt();
+
+                            switch(ch){
+
+                                case 1:
+
+                                    if(count==0){
+                                        System.out.println("No Tickets Available");
+                                    }
+
+                                    for(int i=0;i<count;i++){
+                                        tickets[i].display();
+                                    }
+
+                                    break;
+
+                                case 2:
+
+                                    System.out.print("Enter Ticket ID: ");
+                                    int sid=sc.nextInt();
+
+                                    boolean found=false;
+
+                                    for(int i=0;i<count;i++){
+
+                                        if(tickets[i].getId()==sid){
+
+                                            Work w=new Work();
+                                            w.startWork(tickets[i]);
+                                            found=true;
+                                        }
+                                    }
+
+                                    if(!found){
+                                        System.out.println("Invalid Ticket ID");
+                                    }
+
+                                    break;
+
+                                case 3:
+
+                                    System.out.print("Enter Ticket ID: ");
+                                    int shift=sc.nextInt();
+
+                                    boolean found2=false;
+
+                                    for(int i=0;i<count;i++){
+
+                                        if(tickets[i].getId()==shift){
+
+                                            Work w=new Work();
+                                            w.shiftNextDay(tickets[i]);
+                                            found2=true;
+                                        }
+                                    }
+
+                                    if(!found2){
+                                        System.out.println("Invalid Ticket ID");
+                                    }
+
+                                    break;
+
+                                case 4:
+
+                                    System.out.print("Enter Ticket ID: ");
+                                    int rid=sc.nextInt();
+
+                                    boolean found3=false;
+
+                                    for(int i=0;i<count;i++){
+
+                                        if(tickets[i].getId()==rid){
+
+                                            Work w=new Work();
+                                            w.resolveTicket(tickets[i]);
+                                            found3=true;
+                                        }
+                                    }
+
+                                    if(!found3){
+                                        System.out.println("Invalid Ticket ID");
+                                    }
+
+                                    break;
+
+                                case 5:
+
+                                    System.out.println("\n--- Ticket History ---");
+
+                                    for(int i=0;i<count;i++){
+                                        tickets[i].display();
+                                    }
+
+                                    break;
+
+                            }
+
+                        }while(ch!=6);
+
+                    }
+                    else{
+                        System.out.println("Invalid Login");
+                    }
+
+                    break;
+
+                // EMPLOYEE LOGIN
+                case 2:
+
+                    Employee e=new Employee();
+                    e.role();
+
+                    int ch2;
+
+                    do{
+
+                        System.out.println("\n--- EMPLOYEE MENU ---");
+                        System.out.println("1 Create Ticket");
+                        System.out.println("2 Check Ticket Status");
+                        System.out.println("3 Exit");
+
+                        System.out.print("Enter Choice: ");
+                        ch2=sc.nextInt();
+                        sc.nextLine();
+
+                        switch(ch2){
+
+                            case 1:
+
+                                System.out.print("Employee Name: ");
+                                String name=sc.nextLine();
+
+                                System.out.println("\nSelect Issue Type");
+                                System.out.println("1 Network Issue (1-2 hours)");
+                                System.out.println("2 Printer Issue (1 day)");
+                                System.out.println("3 System Crash (3 days)");
+                                System.out.println("4 Software Installation (2 days)");
+                                System.out.println("5 Email Problem (4 days)");
+
+                                int issueChoice=sc.nextInt();
+
+                                String issue="";
+                                String days="";
+
+                                switch(issueChoice){
+
+                                    case 1:
+                                        issue="Network Issue";
+                                        days="1-2 hours";
+                                        break;
+
+                                    case 2:
+                                        issue="Printer Issue";
+                                        days="1 day";
+                                        break;
+
+                                    case 3:
+                                        issue="System Crash";
+                                        days="3 days";
+                                        break;
+
+                                    case 4:
+                                        issue="Software Installation";
+                                        days="2 days";
+                                        break;
+
+                                    case 5:
+                                        issue="Email Problem";
+                                        days="4 days";
+                                        break;
+                                }
+
+                                tickets[count]=new Ticket(ticketId,name,issue,days);
+
+                                System.out.println("\nTicket Created Successfully");
+                                System.out.println("Your Ticket ID is: "+ticketId);
+                                System.out.println(issue+" will be resolved in "+days);
+
+                                count++;
+                                ticketId++;
+
+                                break;
+
+                            case 2:
+
+                                System.out.print("Enter Ticket ID: ");
+                                int cid=sc.nextInt();
+
+                                boolean found=false;
+
+                                for(int i=0;i<count;i++){
+
+                                    if(tickets[i].getId()==cid){
+
+                                        String st=tickets[i].getStatus();
+
+                                        if(st.equals("OPEN")){
+                                            System.out.println("Ticket created. Waiting for admin to start work.");
+                                        }
+
+                                        else if(st.equals("IN PROGRESS")){
+                                            System.out.println("Your issue is currently being processed.");
+                                        }
+
+                                        else if(st.equals("SHIFTED")){
+                                            System.out.println("Work shifted to next day. Please wait.");
+                                        }
+
+                                        else if(st.equals("RESOLVED")){
+                                            System.out.println("Your issue has been resolved successfully.");
+                                        }
+
+                                        found=true;
+                                    }
+                                }
+
+                                if(!found){
+                                    System.out.println("Ticket Not Found");
+                                }
+
+                                break;
+
+                        }
+
+                    }while(ch2!=3);
+
+                    break;
+
+                case 3:
+
+                    System.out.println("System Closed");
+                    System.exit(0);
+            }
+        }
+    }
+}
